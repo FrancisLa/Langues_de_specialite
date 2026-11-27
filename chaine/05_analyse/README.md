@@ -86,7 +86,6 @@ sont consignés dans :
 05_analyse/
 ├── README.md
 ├── plan_analyse.md
-├── produire_resultats_principaux.py
 │
 ├── code/
 │   ├── README.md
