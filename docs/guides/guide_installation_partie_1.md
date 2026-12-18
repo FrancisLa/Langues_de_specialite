@@ -1,4 +1,4 @@
-# Préparer son projet — GitHub, Google Drive, Desktop et VS Code
+# Préparer son projet — GitHub, Google Drive et VS Code
 
 Cours : Langues de spécialité — Enseignant : Francis Lareau
 
@@ -16,11 +16,15 @@ La partie 3, **facultative**, présente l’installation de Python pour exécute
 le code sur votre propre ordinateur. Elle n’est pas nécessaire si vous
 choisissez de travailler dans Colab.
 
+GitHub Desktop n’est pas nécessaire pour ce parcours et ne doit pas être
+installé. VS Code suffit pour cloner le dépôt et synchroniser les
+modifications avec GitHub.
+
 Parcours :
 
 ```text
-Compte GitHub → dépôt privé → Google Drive → GitHub Desktop
-→ clonage dans Drive → VS Code
+Compte GitHub → dépôt privé → Google Drive → VS Code et Git
+→ clonage dans Drive → synchronisation avec VS Code
 ```
 
 ## 1. Créer votre compte GitHub et le dépôt du cours
@@ -99,69 +103,19 @@ Relevez le vrai chemin de Mon Drive : il varie selon l’installation et la lang
 
 Ne supposez pas une lettre de lecteur ou un nom de dossier universel.
 
-## 3. Installer GitHub Desktop et cloner votre dépôt dans Drive
+## 3. Installer VS Code et Git
 
-### 3.1 Installer et connecter GitHub Desktop
-
-1. Installez [GitHub Desktop](https://desktop.github.com/) pour Windows ou macOS.
-2. Ouvrez l’application.
-3. Choisissez `Sign in to GitHub.com` et terminez la connexion dans le navigateur.
-4. Si demandé, configurez votre nom et l’adresse associés aux commits. Vous pouvez utiliser l’adresse de confidentialité `noreply` fournie par GitHub.
-
-GitHub Desktop dispose de Git pour ses propres opérations. Il n’est normalement pas nécessaire de générer un token ou une clé SSH pour suivre ce parcours : utilisez sa connexion au compte.
-
-### 3.2 Cloner le dépôt personnel
-
-Cloner signifie créer une copie locale déjà liée à votre dépôt en ligne. Il ne faut pas créer un nouveau dépôt local indépendant ni changer son adresse distante.
-
-1. Dans Desktop : `File` → `Clone repository`.
-2. Dans l’onglet GitHub.com, choisissez votre dépôt. Vous pouvez aussi utiliser l’onglet `URL` et son adresse HTTPS.
-3. Réglez `Local Path` pour que le chemin final soit :
-
-```text
-<chemin réel de Mon Drive>/GitHub/LSP_nom_prenom
-```
-
-4. Vérifiez qu’il n’y a pas de dossier `LSP_nom_prenom` imbriqué dans un autre dossier du même nom.
-5. Cliquez sur `Clone` et attendez la fin.
-6. Vérifiez le nom de `Current Repository`.
-7. Choisissez `Repository` → `Show in Explorer` sous Windows ou `Show in Finder` sous macOS.
-
-Le dossier doit contenir votre `README.md` et le dossier technique `.git`, parfois masqué. Ne supprimez pas `.git`.
-
-Si le projet est déjà cloné au bon emplacement, ajoutez-le au besoin avec `File` → `Add local repository`, plutôt que de le cloner de nouveau.
-
-### 3.3 Comprendre les deux synchronisations
-
-| Échange | Ce qui se passe |
-|---|---|
-| Dossier local ↔ Google Drive | L’application Drive synchronise les fichiers. |
-| Dépôt local ↔ GitHub | Git échange les commits avec Fetch, Pull et Push. |
-
-Drive ne fait ni commit ni push. Une modification visible dans Drive n’est pas nécessairement présente sur GitHub.
-
-> Un dépôt dans un dossier synchronisé demande des précautions. Le mode miroir ne garantit pas l’absence de conflits. Travaillez sur un seul ordinateur ou environnement à la fois pour cette copie et attendez la synchronisation avant de changer d’environnement. Ne partagez pas un dossier Drive contenant `.git` comme espace collectif de modification.
-
-## 4. Installer VS Code et Git pour le terminal
-
-### 4.1 VS Code et les extensions
+### 3.1 Installer VS Code et les extensions
 
 1. Installez [Visual Studio Code](https://code.visualstudio.com/).
 2. Sous macOS, placez l’application dans Applications ; sous Windows, suivez l’installateur.
 3. Ouvrez les Extensions et installez `Python` et `Jupyter`, publiées par Microsoft.
-4. Utilisez `File` → `Open Folder…`, ou `Open…` selon le système, pour ouvrir la racine de votre dépôt dans Drive.
 
-| Action | Windows | macOS |
-|---|---|---|
-| Palette de commandes | `Ctrl + Maj + P` | `Cmd + Maj + P` |
-| Extensions | `Ctrl + Maj + X` | `Cmd + Maj + X` |
-| Enregistrer | `Ctrl + S` | `Cmd + S` |
+VS Code sera utilisé à la fois pour modifier les fichiers et pour cloner et synchroniser le dépôt. Il n’est pas nécessaire d’installer GitHub Desktop.
 
-L’aperçu Markdown est intégré : depuis un fichier `.md`, lancez `Markdown: Open Preview` dans la palette. Pour les opérations Git de ce guide, continuez à utiliser Desktop : cela évite de mélanger deux interfaces.
+### 3.2 Vérifier Git et configurer votre identité
 
-### 4.2 Git dans VS Code et le terminal
-
-Desktop gère déjà ses opérations Git. Pour que Git soit aussi disponible indépendamment dans VS Code ou le terminal, vérifiez :
+VS Code utilise Git pour les opérations sur le dépôt. Vérifiez que Git est disponible dans le terminal intégré de VS Code avec :
 
 ```bash
 git --version
@@ -172,20 +126,94 @@ Si la commande n’est pas reconnue :
 - Windows : installez [Git pour Windows](https://git-scm.com/downloads/win), en conservant l’accès depuis la ligne de commande et les autres logiciels.
 - macOS : lancez `git --version` dans le Terminal et acceptez les outils de ligne de commande si proposés. Vous pouvez aussi lancer `xcode-select --install`.
 
-Rouvrez VS Code après installation. Si vous utilisez Git directement, vérifiez l’identité des commits et configurez-la si nécessaire :
+Rouvrez VS Code après l’installation. Configurez ensuite l’identité qui apparaîtra dans vos commits :
 
 ```bash
 git config --global user.name "Prénom Nom"
 git config --global user.email "votre.adresse@example.com"
 ```
 
-Remplacez les valeurs et respectez vos préférences de confidentialité. Ce n’est pas une connexion à GitHub.
+Remplacez les valeurs et respectez vos préférences de confidentialité. Cette configuration ne vous connecte pas à GitHub ; elle indique seulement à Git quelle identité associer aux commits.
+
+### 3.3 Se connecter à GitHub dans VS Code
+
+1. Dans VS Code, cliquez sur l’icône de compte en bas à gauche.
+2. Choisissez `Sign in with GitHub`.
+3. Terminez l’autorisation dans le navigateur, puis revenez dans VS Code.
+
+La connexion GitHub de VS Code permet de cloner un dépôt privé et d’envoyer les commits vers GitHub. Si une fenêtre le demande pendant le clonage, autorisez VS Code à utiliser votre compte GitHub.
+
+## 4. Cloner et synchroniser avec VS Code
+
+### 4.1 Cloner le dépôt personnel dans Drive
+
+Cloner signifie créer une copie locale déjà liée à votre dépôt en ligne. Il ne faut pas créer un nouveau dépôt local indépendant ni changer son adresse distante.
+
+1. Dans VS Code, ouvrez la palette de commandes avec `Ctrl + Maj + P` sous Windows ou `Cmd + Maj + P` sous macOS.
+2. Lancez `Git: Clone`.
+3. Collez l’adresse HTTPS de votre dépôt, par exemple :
+
+```text
+https://github.com/VotreCompte/LSP_nom_prenom.git
+```
+
+Vous pouvez aussi copier cette adresse depuis le bouton `Code` de la page GitHub du dépôt.
+
+4. Choisissez comme emplacement le dossier `GitHub` situé dans le vrai chemin de Mon Drive.
+5. VS Code doit créer le dossier final à cet endroit :
+
+```text
+<chemin réel de Mon Drive>/GitHub/LSP_nom_prenom
+```
+
+6. Vérifiez qu’il n’y a pas de dossier `LSP_nom_prenom` imbriqué dans un autre dossier du même nom.
+7. Quand VS Code propose d’ouvrir le dépôt cloné, acceptez.
+8. Si VS Code demande si vous faites confiance aux auteurs du dossier, choisissez l’option appropriée pour ouvrir le dossier.
+
+### 4.2 Vérifier le dépôt local
+
+1. Dans l’Explorateur de VS Code, vérifiez que la racine ouverte est bien `LSP_nom_prenom`.
+2. Le dossier doit contenir votre `README.md` et le dossier technique `.git`, parfois masqué. Ne supprimez pas `.git`.
+3. Ouvrez l’icône `Source Control` : le dépôt doit apparaître comme dépôt Git.
+4. Si le projet est déjà cloné au bon emplacement, utilisez `File` → `Open Folder…` pour l’ouvrir plutôt que de le cloner de nouveau.
+
+### 4.3 Comprendre les deux synchronisations
+
+| Échange | Ce qui se passe |
+|---|---|
+| Dossier local ↔ Google Drive | L’application Drive synchronise les fichiers. |
+| Dépôt local ↔ GitHub | Git échange les commits avec Fetch, Pull et Push. |
+
+Drive ne fait ni commit ni push. Une modification visible dans Drive n’est pas nécessairement présente sur GitHub.
+
+> Un dépôt dans un dossier synchronisé demande des précautions. Le mode miroir ne garantit pas l’absence de conflits. Travaillez sur un seul ordinateur ou environnement à la fois pour cette copie et attendez la synchronisation avant de changer d’environnement. Ne partagez pas un dossier Drive contenant `.git` comme espace collectif de modification.
+
+### 4.4 Enregistrer et synchroniser vos modifications
+
+1. Modifiez un fichier dans VS Code, puis enregistrez-le avec `Ctrl + S` sous Windows ou `Cmd + S` sous macOS.
+2. Ouvrez `Source Control`. Les fichiers modifiés apparaissent dans la liste des changements.
+3. Vérifiez les modifications, puis ajoutez-les à l’index avec le `+` du fichier ou `Stage All Changes`.
+4. Écrivez un message de commit clair, par exemple `Compléter la question de recherche`.
+5. Cliquez sur `Commit`.
+6. Cliquez ensuite sur `Sync Changes` ou lancez `Git: Sync` dans la palette de commandes pour envoyer les commits vers GitHub.
+
+Si GitHub a reçu d’autres modifications entre-temps, synchronisez ou faites un `Pull` avant de poursuivre. Ne considérez pas qu’un fichier est sauvegardé sur GitHub simplement parce qu’il est visible dans Google Drive.
+
+### 4.5 Repères utiles dans VS Code
+
+| Action | Windows | macOS |
+|---|---|---|
+| Palette de commandes | `Ctrl + Maj + P` | `Cmd + Maj + P` |
+| Extensions | `Ctrl + Maj + X` | `Cmd + Maj + X` |
+| Enregistrer | `Ctrl + S` | `Cmd + S` |
+
+L’aperçu Markdown est intégré : depuis un fichier `.md`, lancez `Markdown: Open Preview` dans la palette.
 
 ## Documentation officielle
 
 - [Créer un compte GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github)
 - [Créer un dépôt](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
-- [Cloner avec GitHub Desktop](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop)
+- [Contrôle de source dans VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
 - [Google Drive pour ordinateur](https://www.google.com/drive/download/)
 - [Git](https://git-scm.com/downloads)
 - [VS Code et Jupyter](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)
