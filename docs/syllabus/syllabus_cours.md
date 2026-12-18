@@ -2,14 +2,14 @@
 
 ## Concevoir et conduire une enquête
 
-Syllabus — 22 heures, 11 séances
+Syllabus — 24 heures, 12 séances
 
 ## 1. Cadre
 
 | Élément | Proposition |
 |---|---|
 | Intitulé | Langues de spécialité |
-| Format | 11 séances de 2 heures, soit 22 heures encadrées |
+| Format | 12 séances de 2 heures, soit 24 heures encadrées |
 | Travail personnel indicatif | Environ 3 à 4 heures par semaine |
 | Organisation | Projet individuel ou en équipe, sous réserve de validation |
 
@@ -35,7 +35,7 @@ Concevoir, documenter et défendre une enquête sur un phénomène de langue de 
 
 ### Prérequis et préparation
 
-Sont attendues une capacité de lecture scientifique et une connaissance élémentaire des fichiers, tableaux de données et scripts en Python ou en R. Une préparation technique guidée sera proposée. Le cours ne suppose pas une maîtrise avancée du TAL ou de l’apprentissage automatique. Un seul langage principal sera retenu pour les démonstrations et annoncé avant le semestre ; les protocoles manuels et les logiciels à interface graphique restent admissibles lorsqu’ils sont adaptés au projet.
+Sont attendues une capacité de lecture scientifique et une connaissance élémentaire des fichiers, tableaux de données et scripts en Python ou en R. La séance 1 est consacrée à une préparation technique guidée, à terminer avant la séance 2. Le cours ne suppose pas une maîtrise avancée du TAL ou de l’apprentissage automatique. Un seul langage principal sera retenu pour les démonstrations et annoncé avant le semestre ; les protocoles manuels et les logiciels à interface graphique restent admissibles lorsqu’ils sont adaptés au projet.
 
 ## 2. Organisation et progression
 
@@ -66,19 +66,20 @@ Les méthodes peuvent être qualitatives, quantitatives ou mixtes. Une preuve de
 
 | Séance | Contenus et activité principale | Jalon du projet |
 |---|---|---|
-| 1 | Langues de spécialité, enquête scientifique, distinction objet/question/méthode. | Ouverture du dépôt et du journal |
+| 0 | Introduction : langues de spécialité, enquête scientifique, distinction objet/question/méthode. | Ouverture du dépôt et du journal |
+| 1 | Préparation de l’environnement de travail : dépôt GitHub, Google Drive et VS Code. | Environnement de travail prêt |
 | 2 | Question et cadre : problématisation, cadre conceptuel, question et faisabilité. | Développer une question initiale |
 | 3 | Conception du corpus : sources, échantillonnage, métadonnées et unités d’observation. | Plan de corpus et critères explicites |
 | 4 | Acquisition : corpus existant, API, moissonnage, conditions d’utilisation. | Faisabilité |
-| 5 | Extraction HTML/PDF, données et métadonnées, identifiants et provenance. | Échantillon et audit |
-| 6 | Nettoyage, doublons, encodage et erreurs d’extraction. | Corpus préparé, bilan intermédiaire |
-| 7 | Représentations adaptées : formes, lemmes, n-grammes, TF-IDF, plongements. | Choix de représentation justifié |
-| 8 | Analyses (selon la question) : concordances, comparaison, annotation, regroupement ou prédiction. | Premiers résultats et méthode stabilisée |
-| 9 | Validation : erreurs, contre-exemples, sensibilité. | Reproduction ou vérification croisée d’un résultat |
-| 10 | Interprétation : résultats et discussion, explications concurrentes, rédaction IMRAD et relecture. | Version presque finale de l’article et du dépôt |
-| 11 | Présentation de l’enquête : questions méthodologiques et bilan réflexif. | Dépôt final, article et journal |
+| 5 | Préparation : extraction, nettoyage, encodage et représentations adaptées. | Corpus préparé, transformations contrôlées |
+| 6 | Analyse : choix et mise en œuvre d’une méthode adaptée à la question. | Premiers résultats et méthode stabilisée |
+| 7 | Validation : erreurs, contre-exemples, sensibilité. | Reproduction ou vérification croisée d’un résultat |
+| 8 | Interprétation : résultats et discussion, explications concurrentes. | Interprétation et discussion ébauchées |
+| 9 | Rédaction de l’article au format IMRaD et relecture. | Version presque finale de l’article et du dépôt |
+| 10 | Présentation de l’enquête : questions méthodologiques et bilan réflexif. | Présentation orale et retour formatif |
+| 11 | Présentation de l’enquête : bilan et dépôt final. | Dépôt final, article et journal |
 
-Les jalons des séances 2 à 11 donnent lieu à des rétroactions formatives, sans notes supplémentaires. La présentation finale est formative et sert à vérifier la compréhension individuelle ; elle ne constitue pas un quatrième livrable noté. Sa durée et son organisation seront adaptées aux effectifs.
+Les jalons des séances 2 à 11 donnent lieu à des rétroactions formatives, sans notes supplémentaires. Les présentations finales sont formatives et servent à vérifier la compréhension individuelle ; elles ne constituent pas un quatrième livrable noté. Leur durée et leur organisation seront adaptées aux effectifs.
 
 ## 3. Consignes des trois livrables
 
